@@ -189,7 +189,7 @@ static pypointless_cmp_cb pypointless_cmp_func(pypointless_cmp_value_t* v, uint3
 			return 0;
 		}
 
-		if (PyDict_Check(py_object)) {
+		if (PyDict_Check(py_object) || PyFrozenDict_Check(py_object)) {
 			*type = POINTLESS_MAP_VALUE_VALUE;
 			return 0;
 		}
