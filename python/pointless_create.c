@@ -407,8 +407,15 @@ static uint32_t pointless_export_py_rec(pointless_export_state_t* state, PyObjec
 			RETURN_OOM(state);
 		}
 
-	// dict object
-	} else if (PyDict_Check(py_object)) {
+	// dict/frozendict object
+	} else if (
+		PyDict_Check(py_object) ||
+		#if (PY_MAJOR_VERSION > 3) || (PY_MAJOR_VERSION == 3 && PY_MINOR_VERSION >= 15)
+		PyFrozenDict_Check(py_object)
+		#else
+		0
+		#endif
+	) {
 		handle = pointless_create_map(&state->c);
 		RETURN_OOM_IF_FAIL(handle, state);
 

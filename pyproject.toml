@@ -1,6 +1,6 @@
 [tool.cibuildwheel]
 archs = "auto64"
-test-requires = "Twisted==26.4.0"
+test-requires = "Twisted==26.10.0"
 test-command = [
     "python {package}/sanity-check.py",
     "(cd {package} && PYTHONPATH=$(pwd) python -m twisted.trial tests.python_api)",
@@ -9,7 +9,7 @@ test-command = [
 ]
 
 # temporarily dropping pypy until we can figure out the string unit-test failure
-build = [ "cp311-*" , "cp312-*" , "cp313-*", "cp314-*", "cp315-*"]
+build = ["cp312-*" , "cp313-*", "cp314-*", "cp315-*"]
 build-verbosity = 1
 
 [tool.cibuildwheel.linux]
@@ -37,7 +37,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pointless"
-version = "1.0.38"
+version = "1.0.39"
 description = "A read-only relocatable data structure for JSON like data, with C and Python APIs"
 authors = [{ name = "Arni Mar Jonsson", email = "arnimarj@gmail.com" }]
 requires-python = ">=3.12"
