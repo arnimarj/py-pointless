@@ -194,7 +194,7 @@ static pypointless_cmp_cb pypointless_cmp_func(pypointless_cmp_value_t* v, uint3
 			#if (PY_MAJOR_VERSION > 3) || (PY_MAJOR_VERSION == 3 && PY_MINOR_VERSION >= 15)
 			PyFrozenDict_Check(py_object)
 			#else
-			1
+			0
 			#endif
 		) {
 			*type = POINTLESS_MAP_VALUE_VALUE;
